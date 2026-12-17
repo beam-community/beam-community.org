@@ -39,7 +39,7 @@ function withPeriod(s: string): string {
             </div>
             <p class="bc-card__desc site-docs-card__desc">{withPeriod(project.description)}</p>
             <div class="flex flex-wrap items-center gap-3">
-              <a class="bc-btn bc-btn--sm bc-btn--primary" href={`/projects/${project.slug}`}>
+              <a class="bc-btn bc-btn--sm" href={`/projects/${project.slug}`}>
                 Read the guides<span class="sr-only"> for {project.name}</span>
                 <Icon name="lucide:arrow-right" class="bc-icon" aria-hidden="true" />
               </a>

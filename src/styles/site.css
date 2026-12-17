@@ -349,3 +349,17 @@ body {
   overflow-wrap: normal;
   white-space: nowrap;
 }
+
+/* Short pages: keep the footer at the bottom of the window. */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+body > footer {
+  margin-top: auto;
+}
+
+body > :not(.site-skip) {
+  width: 100%;
+}
