@@ -2,20 +2,59 @@
 import { Icon } from "astro-icon/components";
 ---
 
+<!--
+  Shows moon in the light theme and sun in the dark theme (CSS keys off data-theme, so the
+  right icon is there before any script runs). aria-pressed reports whether dark is on.
+-->
 <button
   type="button"
-  class="theme-toggle rounded-lg p-1.5 transition-colors hover:bg-slate-200 dark:hover:bg-slate-700"
-  aria-label="Toggle dark mode"
+  class="site-theme-toggle bc-btn bc-btn--ghost bc-btn--icon"
+  aria-label="Dark theme"
+  aria-pressed="false"
 >
-  <Icon name="lucide:sun" class="h-5 w-5 hidden dark:block" />
-  <Icon name="lucide:moon" class="h-5 w-5 block dark:hidden" />
+  <Icon name="lucide:moon" class="bc-icon site-icon-moon" aria-hidden="true" />
+  <Icon name="lucide:sun" class="bc-icon site-icon-sun" aria-hidden="true" />
 </button>
 
 <script>
-  document.querySelectorAll(".theme-toggle").forEach((btn) => {
+  function currentTheme(): "dark" | "light" {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function sync() {
+    const dark = currentTheme() === "dark";
+    document.querySelectorAll<HTMLButtonElement>(".site-theme-toggle").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(dark));
+      btn.title = dark ? "Switch to light theme" : "Switch to dark theme";
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>(".site-theme-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const isDark = document.documentElement.classList.toggle("dark");
-      localStorage.theme = isDark ? "dark" : "light";
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Storage can be unavailable (private mode); the switch still works for this page.
+      }
+      sync();
     });
   });
+
+  // Follow the system setting until someone picks a theme.
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem("theme");
+    } catch {
+      stored = null;
+    }
+    if (stored !== "dark" && stored !== "light") {
+      document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
+      sync();
+    }
+  });
+
+  sync();
 </script>

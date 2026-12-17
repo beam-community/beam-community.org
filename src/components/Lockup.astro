@@ -1,0 +1,23 @@
+---
+// The mark and the name together. Markup from the design system's Lockup component.
+interface Props {
+  size?: "sm" | "md" | "lg";
+  href?: string;
+  class?: string;
+}
+
+const { size = "md", href = "/", class: className } = Astro.props;
+---
+
+<a
+  class:list={["bc-lockup", size === "sm" && "bc-lockup--sm", size === "lg" && "bc-lockup--lg", className]}
+  href={href}
+  aria-label="BEAM Community home"
+>
+  <svg class="bc-lockup__mark" viewBox="0 0 32 32" aria-hidden="true">
+    <path class="o" d="M16 2L28.124 9V23L16 30L3.876 23V9L16 2Z"></path>
+    <path class="m" d="M16 6L24.66 11V21L16 26L7.34 21V11L16 6Z"></path>
+    <path class="c" d="M16 10L20.33 12.5V17.5L16 20L11.67 17.5V12.5L16 10Z"></path>
+  </svg>
+  <span class="bc-lockup__word">BEAM <span>Community</span></span>
+</a>
