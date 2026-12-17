@@ -1,6 +1,6 @@
 ---
 import SectionHeading from "./SectionHeading.astro";
-import { DONATION_STEPS, PROPOSE_PACKAGE_URL } from "../lib/constants";
+import { DONATION_STEPS, PROPOSE_PACKAGE_URL, ADOPTING_GUIDE_URL } from "../lib/constants";
 ---
 
 <section id="donate" class="px-4 py-16 sm:px-6 md:py-24">
@@ -9,7 +9,7 @@ import { DONATION_STEPS, PROPOSE_PACKAGE_URL } from "../lib/constants";
       eyebrow="Donate a package"
       title="Moved on from a library people still rely on?"
       mark="rely on"
-      lead="Give it a home. We review every proposal and decide what we can take on, so the packages we adopt stay maintained."
+      lead="Give it a home. Bring a maintainer and the owner's blessing, and we'll keep it released and secure."
     />
     <ol class="mt-12 grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
       {
@@ -27,8 +27,9 @@ import { DONATION_STEPS, PROPOSE_PACKAGE_URL } from "../lib/constants";
         ))
       }
     </ol>
-    <div class="mt-8">
+    <div class="mt-8 flex flex-wrap items-center gap-4">
       <a class="bc-btn bc-btn--primary" href={PROPOSE_PACKAGE_URL}>Propose a package</a>
+      <a class="bc-btn bc-btn--ghost" href={ADOPTING_GUIDE_URL}>Read the full process</a>
     </div>
   </div>
 </section>

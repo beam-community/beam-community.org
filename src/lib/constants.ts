@@ -12,7 +12,8 @@ export const GITHUB_ORG_URL = "https://github.com/beam-community";
 export const GITHUB_SPONSORS_URL = "https://github.com/sponsors/beam-community";
 export const GITHUB_REPOS_URL = "https://github.com/orgs/beam-community/repositories";
 export const SITE_REPO_URL = "https://github.com/beam-community/beam-community.org";
-export const PROPOSE_PACKAGE_URL = `${SITE_REPO_URL}/issues/new`;
+export const PROPOSE_PACKAGE_URL = "https://github.com/orgs/beam-community/discussions/new?category=ideas";
+export const ADOPTING_GUIDE_URL = `${SITE_REPO_URL}/blob/main/ADOPTING.md`;
 
 /**
  * Hexagon fill per project, keyed by repository name (as on GitHub). It matches the
@@ -86,25 +87,25 @@ export const INVOLVEMENT_CARDS = [
   },
 ];
 
-// TODO(sean): confirm process. Placeholder copy for the "Donate a package" steps on the home page.
+// The "Donate a package" steps on the home page. The full process is in ADOPTING.md.
 export const DONATION_STEPS: { hue: Hue; title: string; description: string }[] = [
   {
     hue: "sun",
     title: "Propose it",
     description:
-      "Open an issue and tell us about the package: who uses it, what state it is in, and what it needs.",
+      "Start a discussion and tell us about the package: who uses it, what it needs, and who will maintain it. Let us know if the current owner has agreed to transfer it.",
   },
   {
     hue: "sky",
     title: "We review it",
     description:
-      "Maintainers look at how widely it is used and what it would take to keep it healthy. Not every package is a fit, and we will say so.",
+      "Maintainers check that someone will look after the package and that its owner will transfer the repository and the Hex package. A small team runs BEAM Community, so a package without a maintainer is usually a no.",
   },
   {
     hue: "mint",
     title: "We adopt it",
     description:
-      "The repository moves to the community and gets our standards for testing, documentation and releases.",
+      "The owner transfers the repository to the beam-community org and the Hex package to beam_community. It then gets our CI, release process and standards for testing and documentation.",
   },
 ];
 
