@@ -1,8 +1,7 @@
 ---
-import type { OrgStats } from "../lib/types";
-import { GITHUB_SPONSORS_URL } from "../lib/constants";
 import { Icon } from "astro-icon/components";
 import StatItem from "./StatItem.astro";
+import type { OrgStats } from "../lib/types";
 
 interface Props {
   stats: OrgStats;
@@ -11,61 +10,41 @@ interface Props {
 const { stats } = Astro.props;
 ---
 
-<section class="relative min-h-[600px] flex flex-col justify-center overflow-hidden bg-gradient-to-br from-purple-900 via-purple-800 to-purple-700">
-  <!-- Geometric pattern overlay -->
-  <div class="absolute inset-0 opacity-10">
-    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="hex" width="56" height="100" patternUnits="userSpaceOnUse" patternTransform="scale(2)">
-          <path d="M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100" fill="none" stroke="white" stroke-width="0.5" />
-          <path d="M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34" fill="none" stroke="white" stroke-width="0.5" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#hex)" />
+<div class="p-4 sm:p-6">
+  <section class="bc-hero bc-night mx-auto max-w-[1232px]" aria-labelledby="hero-title">
+    <!-- The beam: the mark as a light source with five rays. Copied from the Hero component. -->
+    <svg class="bc-hero__beam" viewBox="0 0 430 600" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+      <polygon points="130,300 430,-80 430,130" style="fill:var(--ember)"></polygon>
+      <polygon points="130,300 430,130 430,250" style="fill:var(--sun)"></polygon>
+      <polygon points="130,300 430,250 430,350" style="fill:var(--mint)"></polygon>
+      <polygon points="130,300 430,350 430,470" style="fill:var(--sky)"></polygon>
+      <polygon points="130,300 430,470 430,680" style="fill:var(--pink)"></polygon>
+      <polygon points="130.0,188.0 227.0,244.0 227.0,356.0 130.0,412.0 33.0,356.0 33.0,244.0" style="fill:var(--night)"></polygon>
+      <polygon points="130.0,204.0 213.1,252.0 213.1,348.0 130.0,396.0 46.9,348.0 46.9,252.0" style="fill:var(--on-night)"></polygon>
+      <polygon points="130.0,234.0 187.2,267.0 187.2,333.0 130.0,366.0 72.8,333.0 72.8,267.0" style="fill:var(--grape-500)"></polygon>
+      <polygon points="130.0,266.0 159.4,283.0 159.4,317.0 130.0,334.0 100.6,317.0 100.6,283.0" style="fill:var(--sun)"></polygon>
     </svg>
-  </div>
-
-  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
-    <div class="text-center max-w-3xl mx-auto">
-      <h1 class="text-4xl font-bold text-white sm:text-5xl lg:text-6xl tracking-tight">
-        The home for community-driven
-        <span class="text-accent-400">Elixir & Erlang</span>
-        packages
+    <div class="bc-hero__inner">
+      <span class="bc-eyebrow">Open source, looked after</span>
+      <h1 id="hero-title" class="bc-hero__title">
+        The home for community-driven <em>Elixir &amp; Erlang</em> packages
       </h1>
-      <p class="mt-6 text-lg text-purple-200 sm:text-xl max-w-2xl mx-auto">
+      <p class="bc-hero__lead">
         We maintain, support, and grow the open source libraries the BEAM ecosystem depends on.
       </p>
-      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a
-          href="#projects"
-          class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 rounded-lg bg-accent-500 text-white font-semibold hover:bg-accent-600 transition-colors"
-        >
-          Explore Projects
+      <div class="bc-hero__actions">
+        <a class="bc-btn bc-btn--sun" href="#projects">
+          Explore projects
+          <Icon name="lucide:arrow-right" class="bc-icon" aria-hidden="true" />
         </a>
-        <a
-          href="#get-involved"
-          class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 rounded-lg border-2 border-white/30 text-white font-semibold hover:bg-white/10 transition-colors"
-        >
-          Get Involved
-        </a>
-        <a
-          href={GITHUB_SPONSORS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-lg border-2 border-pink-400/50 text-pink-200 font-semibold hover:bg-pink-500/20 hover:border-pink-400 transition-colors"
-        >
-          <Icon name="lucide:heart" class="w-5 h-5" />
-          Sponsor Us
-        </a>
+        <a class="bc-btn" href="#get-involved">Get involved</a>
       </div>
     </div>
-
-    <!-- Stats bar -->
-    <div class="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-8 border-t border-white/20 pt-8">
+    <div class="bc-stat-row">
       <StatItem value={stats.projectCount} label="Projects" />
-      <StatItem value={stats.totalStars} label="GitHub Stars" />
+      <StatItem value={stats.totalStars} label="GitHub stars" />
       <StatItem value={stats.totalForks} label="Forks" />
       <StatItem value={stats.totalDownloads} label="Downloads" />
     </div>
-  </div>
-</section>
+  </section>
+</div>

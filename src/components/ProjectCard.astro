@@ -1,8 +1,9 @@
 ---
+import { Icon } from "astro-icon/components";
+import Badge, { type BadgeHue } from "./Badge.astro";
 import type { Project } from "../lib/types";
 import { DOCUMENTED_PROJECT_SLUGS } from "../lib/constants";
-import { Icon } from "astro-icon/components";
-import Badge from "./Badge.astro";
+import { formatCompact } from "../lib/format";
 
 interface Props {
   project: Project;
@@ -11,44 +12,51 @@ interface Props {
 const { project } = Astro.props;
 const hasDocs = DOCUMENTED_PROJECT_SLUGS.has(project.name);
 const href = hasDocs ? `/projects/${project.name}` : project.url;
-const isExternal = !hasDocs;
+
+// Up to two topic tags. The language topic only shows when there is nothing more specific.
+const LANGUAGE_TOPICS = new Set(["elixir", "erlang"]);
+const specific = project.topics.filter((t) => !LANGUAGE_TOPICS.has(t));
+const tags = (specific.length > 0 ? specific : project.topics).slice(0, 2);
+
+function tagHue(topic: string): BadgeHue | undefined {
+  if (topic === "elixir") return "grape";
+  if (topic === "erlang") return "ember";
+  return project.hue;
+}
+
+// The description as written in the repo, with a closing period.
+const description = project.description && !/[.!?]$/.test(project.description)
+  ? `${project.description}.`
+  : project.description;
 ---
 
-<a
-  href={href}
-  {...isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}}
-  class:list={[
-    "group block rounded-xl border bg-white dark:bg-slate-800 p-6 transition-all hover:shadow-lg hover:-translate-y-0.5",
-    project.isFeatured ? "border-purple-200 dark:border-purple-800 ring-1 ring-purple-100 dark:ring-purple-900" : "border-slate-200 dark:border-slate-700",
-  ]}
->
-  <div class="flex items-start justify-between gap-2">
-    <h3 class="font-semibold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-400 transition-colors font-mono text-base">
-      {project.name}
-    </h3>
-    {project.isFeatured && (
-      <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-accent-100 dark:bg-accent-700/20 text-accent-700 dark:text-accent-400">
-        <Icon name="lucide:star" class="w-3 h-3" />
-        Featured
-      </span>
-    )}
-  </div>
-
-  <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 line-clamp-2">{project.description}</p>
-
-  <div class="mt-4 flex flex-wrap items-center gap-2">
-    {project.language && <Badge text={project.language} variant="language" />}
-    {project.topics.slice(0, 3).map((topic) => <Badge text={topic} />)}
-  </div>
-
-  <div class="mt-4 flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
-    <span class="inline-flex items-center gap-1">
-      <Icon name="lucide:star" class="w-4 h-4" />
-      {project.stars.toLocaleString()}
+<a class="bc-card" href={href}>
+  <div class="bc-card__head">
+    <span class:list={["bc-card__hex bc-hex", project.hue && `bc-card__hex--${project.hue}`]} aria-hidden="true">
+      {project.name.slice(0, 2).toLowerCase()}
     </span>
-    <span class="inline-flex items-center gap-1">
-      <Icon name="lucide:git-fork" class="w-4 h-4" />
-      {project.forks.toLocaleString()}
+    <span class="bc-card__name">{project.name}</span>
+  </div>
+  <p class="bc-card__desc">{description}</p>
+  {
+    tags.length > 0 && (
+      <div class="bc-card__tags">
+        {tags.map((topic) => <Badge text={topic} hue={tagHue(topic)} plain />)}
+      </div>
+    )
+  }
+  <div class="bc-card__meta">
+    <span>
+      <Icon name="lucide:star" class="bc-icon" aria-hidden="true" />
+      {formatCompact(project.stars)}<span class="sr-only"> stars</span>
     </span>
+    {
+      project.downloads !== undefined && (
+        <span>
+          <Icon name="lucide:download" class="bc-icon" aria-hidden="true" />
+          {formatCompact(project.downloads)}<span class="sr-only"> downloads</span>
+        </span>
+      )
+    }
   </div>
 </a>

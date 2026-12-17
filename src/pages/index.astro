@@ -1,10 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Navigation from "../components/Navigation.astro";
+import SiteHeader from "../components/SiteHeader.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
-import ProjectGrid from "../components/ProjectGrid.astro";
-import Stats from "../components/Stats.astro";
+import Projects from "../components/Projects.astro";
+import Donate from "../components/Donate.astro";
 import GetInvolved from "../components/GetInvolved.astro";
 import SponsorCTA from "../components/SponsorCTA.astro";
 import Footer from "../components/Footer.astro";
@@ -15,12 +15,14 @@ const stats = await getOrgStats(projects);
 ---
 
 <Layout>
-  <Navigation />
-  <Hero stats={stats} />
-  <About />
-  <ProjectGrid projects={projects} />
-  <Stats stats={stats} />
-  <GetInvolved />
-  <SponsorCTA />
+  <SiteHeader />
+  <main id="main">
+    <Hero stats={stats} />
+    <About />
+    <Projects projects={projects} projectCount={stats.projectCount} />
+    <Donate />
+    <GetInvolved />
+    <SponsorCTA />
+  </main>
   <Footer />
 </Layout>

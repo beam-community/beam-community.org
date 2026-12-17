@@ -1,0 +1,23 @@
+---
+// A bordered panel that asks for one thing. Pass exactly one Button in the default slot.
+interface Props {
+  title: string;
+  text: string;
+  variant?: "default" | "pink" | "sun" | "mint";
+  /** Heading level for the title. */
+  level?: 2 | 3;
+  /** Larger title, for the closing callout of a page. */
+  large?: boolean;
+}
+
+const { title, text, variant = "default", level = 3, large = false } = Astro.props;
+const Tag = level === 2 ? "h2" : "h3";
+---
+
+<div class:list={["bc-callout", variant !== "default" && `bc-callout--${variant}`]}>
+  <div class="bc-callout__body">
+    <Tag class:list={["bc-callout__title", large && "site-callout__title--lg"]}>{title}</Tag>
+    <p class="bc-callout__text">{text}</p>
+  </div>
+  <slot />
+</div>

@@ -1,38 +1,60 @@
-import type { Project, OrgStats, DocumentedProject } from "./types";
+import type { Project, OrgStats, DocumentedProject, Hue } from "./types";
 
 export const NAV_LINKS = [
   { href: "/#about", label: "About" },
   { href: "/#projects", label: "Projects" },
   { href: "/projects", label: "Docs" },
-  { href: "/#get-involved", label: "Get Involved" },
-  { href: "/#sponsor", label: "Sponsor" },
+  { href: "/#donate", label: "Donate a package" },
+  { href: "/#get-involved", label: "Get involved" },
 ];
 
 export const GITHUB_ORG_URL = "https://github.com/beam-community";
 export const GITHUB_SPONSORS_URL = "https://github.com/sponsors/beam-community";
+export const GITHUB_REPOS_URL = "https://github.com/orgs/beam-community/repositories";
+export const SITE_REPO_URL = "https://github.com/beam-community/beam-community.org";
+export const PROPOSE_PACKAGE_URL = `${SITE_REPO_URL}/issues/new`;
 
-export const ABOUT_FEATURES = [
+/**
+ * Hexagon fill per project, keyed by repository name (as on GitHub). It matches the
+ * project's main topic: mint for testing, sky for email and data, sun for protocols,
+ * ember for Erlang-flavored or data formats, pink for payments and people. Projects not
+ * listed use brand purple.
+ */
+export const PROJECT_HUES: Record<string, Hue> = {
+  ex_machina: "mint",
+  bamboo: "sky",
+  "stripity-stripe": "pink",
+  jsonapi: "sun",
+  avro_ex: "ember",
+  scrivener_headers: "pink",
+};
+
+export const ABOUT_FEATURES: { icon: string; hue: Hue; title: string; description: string }[] = [
   {
     icon: "lucide:package",
-    title: "Package Stewardship",
+    hue: "sun",
+    title: "Package stewardship",
     description:
       "We adopt and maintain critical open source packages that the ecosystem depends on.",
   },
   {
     icon: "lucide:users",
-    title: "Community Maintenance",
+    hue: "pink",
+    title: "Community maintenance",
     description:
       "A team of dedicated maintainers ensures libraries stay healthy and up to date.",
   },
   {
     icon: "lucide:trending-up",
-    title: "Ecosystem Growth",
+    hue: "sky",
+    title: "Ecosystem growth",
     description:
       "We help the Elixir and Erlang ecosystem thrive by filling gaps and nurturing new projects.",
   },
   {
     icon: "lucide:shield-check",
-    title: "Quality Standards",
+    hue: "mint",
+    title: "Quality standards",
     description:
       "Projects follow consistent standards for testing, documentation, and release management.",
   },
@@ -41,24 +63,22 @@ export const ABOUT_FEATURES = [
 export const INVOLVEMENT_CARDS = [
   {
     icon: "lucide:git-pull-request",
-    title: "Contribute Code",
-    description:
-      "Browse issues across our projects and submit pull requests. Every contribution matters.",
+    title: "Contribute code",
+    description: "Browse issues across our projects and submit pull requests.",
     linkText: "Find issues",
-    linkUrl:
-      "https://github.com/orgs/beam-community/repositories",
+    linkUrl: GITHUB_REPOS_URL,
   },
   {
     icon: "lucide:heart-handshake",
-    title: "Adopt a Project",
+    title: "Adopt a project",
     description:
       "Have an Elixir or Erlang package the community depends on? We can help maintain it long-term.",
     linkText: "Get in touch",
-    linkUrl: "https://github.com/beam-community/beam-community.org/issues/new",
+    linkUrl: PROPOSE_PACKAGE_URL,
   },
   {
     icon: "lucide:star",
-    title: "Spread the Word",
+    title: "Spread the word",
     description:
       "Star our projects, share them with your team, and help us grow the BEAM community.",
     linkText: "Visit GitHub",
@@ -66,12 +86,34 @@ export const INVOLVEMENT_CARDS = [
   },
 ];
 
+// TODO(sean): confirm process. Placeholder copy for the "Donate a package" steps on the home page.
+export const DONATION_STEPS: { hue: Hue; title: string; description: string }[] = [
+  {
+    hue: "sun",
+    title: "Propose it",
+    description:
+      "Open an issue and tell us about the package: who uses it, what state it is in, and what it needs.",
+  },
+  {
+    hue: "sky",
+    title: "We review it",
+    description:
+      "Maintainers look at how widely it is used and what it would take to keep it healthy. Not every package is a fit, and we will say so.",
+  },
+  {
+    hue: "mint",
+    title: "We adopt it",
+    description:
+      "The repository moves to the community and gets our standards for testing, documentation and releases.",
+  },
+];
+
 export const FOOTER_LINKS = [
-  { label: "GitHub", url: "https://github.com/beam-community", icon: "simple-icons:github" },
-  { label: "Sponsor", url: "https://github.com/sponsors/beam-community", icon: "lucide:heart" },
-  { label: "Hex.pm", url: "https://hex.pm/orgs/beam_community", icon: "simple-icons:elixir" },
-  { label: "Elixir Forum", url: "https://elixirforum.com", icon: "lucide:message-circle" },
-  { label: "Erlang Ecosystem Foundation", url: "https://erlef.org", icon: "lucide:globe" },
+  { label: "GitHub", url: "https://github.com/beam-community" },
+  { label: "Sponsor", url: "https://github.com/sponsors/beam-community" },
+  { label: "Hex.pm", url: "https://hex.pm/orgs/beam_community" },
+  { label: "Elixir Forum", url: "https://elixirforum.com" },
+  { label: "Erlang Ecosystem Foundation", url: "https://erlef.org" },
 ];
 
 export const FALLBACK_PROJECTS: Project[] = [
@@ -183,6 +225,8 @@ export const DOCUMENTED_PROJECTS: DocumentedProject[] = [
     hexdocsUrl: "https://hexdocs.pm/ex_machina",
     githubUrl: "https://github.com/beam-community/ex_machina",
     hexUrl: "https://hex.pm/packages/ex_machina",
+    hue: PROJECT_HUES.ex_machina,
+    topic: "testing",
   },
   {
     slug: "bamboo",
@@ -192,6 +236,8 @@ export const DOCUMENTED_PROJECTS: DocumentedProject[] = [
     hexdocsUrl: "https://hexdocs.pm/bamboo",
     githubUrl: "https://github.com/beam-community/bamboo",
     hexUrl: "https://hex.pm/packages/bamboo",
+    hue: PROJECT_HUES.bamboo,
+    topic: "email",
   },
   {
     slug: "jsonapi",
@@ -200,6 +246,8 @@ export const DOCUMENTED_PROJECTS: DocumentedProject[] = [
     hexdocsUrl: "https://hexdocs.pm/jsonapi",
     githubUrl: "https://github.com/beam-community/jsonapi",
     hexUrl: "https://hex.pm/packages/jsonapi",
+    hue: PROJECT_HUES.jsonapi,
+    topic: "json-api",
   },
   {
     slug: "scrivener_headers",
@@ -208,6 +256,7 @@ export const DOCUMENTED_PROJECTS: DocumentedProject[] = [
     hexdocsUrl: "https://hexdocs.pm/scrivener_headers",
     githubUrl: "https://github.com/beam-community/scrivener_headers",
     hexUrl: "https://hex.pm/packages/scrivener_headers",
+    hue: PROJECT_HUES.scrivener_headers,
   },
 ];
 

@@ -1,0 +1,34 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { DONATION_STEPS, PROPOSE_PACKAGE_URL } from "../lib/constants";
+---
+
+<section id="donate" class="px-4 py-16 sm:px-6 md:py-24">
+  <div class="mx-auto max-w-[1120px]">
+    <SectionHeading
+      eyebrow="Donate a package"
+      title="Moved on from a library people still rely on?"
+      mark="rely on"
+      lead="Give it a home. We review every proposal and decide what we can take on, so the packages we adopt stay maintained."
+    />
+    <ol class="mt-12 grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
+      {
+        DONATION_STEPS.map((step, i) => (
+          <li class="site-panel">
+            <span class:list={["bc-hex site-hex-chip site-hex-chip--sm", `site-hex-chip--${step.hue}`]} aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3 class="site-panel__title type-heading-3">
+              <span class="sr-only">Step {i + 1}: </span>
+              {step.title}
+            </h3>
+            <p class="site-panel__text">{step.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="mt-8">
+      <a class="bc-btn bc-btn--primary" href={PROPOSE_PACKAGE_URL}>Propose a package</a>
+    </div>
+  </div>
+</section>

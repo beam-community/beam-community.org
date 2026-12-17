@@ -1,13 +1,30 @@
 ---
+// Eyebrow, heading and optional lead. Wrap one or two words of the heading in
+// <span class="bc-mark"> for the sun marker, by passing `mark` (the words to highlight).
 interface Props {
+  eyebrow: string;
   title: string;
-  subtitle?: string;
+  /** Words inside `title` to draw with the sun marker. One marker per heading. */
+  mark?: string;
+  lead?: string;
+  /** Heading level. Page titles use 1 and get the display-lg size. */
+  level?: 1 | 2;
+  center?: boolean;
+  id?: string;
 }
 
-const { title, subtitle } = Astro.props;
+const { eyebrow, title, mark, lead, level = 2, center = false, id } = Astro.props;
+const Tag = level === 1 ? "h1" : "h2";
+const [before, after] = mark && title.includes(mark) ? title.split(mark, 2) : [title, undefined];
 ---
 
-<div class="text-center mb-12">
-  <h2 class="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">{title}</h2>
-  {subtitle && <p class="mt-4 text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">{subtitle}</p>}
+<div class:list={["bc-section-heading", center && "bc-section-heading--center"]}>
+  <span class="bc-eyebrow">{eyebrow}</span>
+  <Tag
+    id={id}
+    class:list={["bc-section-heading__title", level === 1 && "bc-section-heading__title--page"]}
+  >
+    {before}{after !== undefined && <span class="bc-mark">{mark}</span>}{after}
+  </Tag>
+  {lead && <p class="bc-section-heading__lead">{lead}</p>}
 </div>

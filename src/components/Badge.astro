@@ -1,17 +1,41 @@
 ---
+// A small mono label: a lifecycle state or a topic tag. See the design system's Badge README.
+//
+// Lifecycle states keep the hexagon dot and a fixed hue so people learn it. Topic tags are
+// plain (no dot), lowercase as the GitHub topic is written, and take any hue.
+export type Lifecycle = "maintained" | "incubating" | "seeking-maintainers" | "donated" | "archived";
+export type BadgeHue = "grape" | "ember" | "sun" | "mint" | "sky" | "pink";
+
 interface Props {
-  text: string;
-  variant?: "language" | "topic";
+  text?: string;
+  /** Lifecycle badge. Sets the label and hue; `text` is ignored. */
+  lifecycle?: Lifecycle;
+  hue?: BadgeHue;
+  /** Topic tag: no dot. */
+  plain?: boolean;
+  /** For versions. */
+  solid?: boolean;
 }
 
-const { text, variant = "topic" } = Astro.props;
+const LIFECYCLE: Record<Lifecycle, { label: string; hue?: BadgeHue }> = {
+  maintained: { label: "Maintained", hue: "mint" },
+  incubating: { label: "Incubating", hue: "sky" },
+  "seeking-maintainers": { label: "Seeking maintainers", hue: "sun" },
+  donated: { label: "Donated", hue: "pink" },
+  archived: { label: "Archived" },
+};
 
-const classes =
-  variant === "language"
-    ? "bg-purple-100 dark:bg-purple-950/50 text-purple-800 dark:text-purple-300"
-    : "bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300";
+const { text, lifecycle, plain = false, solid = false } = Astro.props;
+const state = lifecycle ? LIFECYCLE[lifecycle] : undefined;
+const hue = state ? state.hue : Astro.props.hue;
+const label = state ? state.label : text;
 ---
 
-<span class:list={["inline-block px-2.5 py-0.5 rounded-full text-xs font-medium", classes]}>
-  {text}
-</span>
+<span
+  class:list={[
+    "bc-badge",
+    hue && `bc-badge--${hue}`,
+    !state && plain && "bc-badge--plain",
+    !state && solid && "bc-badge--solid",
+  ]}>{label}</span
+>
