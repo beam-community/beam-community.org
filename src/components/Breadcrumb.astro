@@ -1,0 +1,33 @@
+---
+interface Props {
+  projectName: string;
+  projectSlug: string;
+  currentTitle: string;
+  isIndex?: boolean;
+}
+
+const { projectName, projectSlug, currentTitle, isIndex = false } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb">
+  <ol class="bc-crumbs">
+    <li><a href="/">Home</a></li>
+    <li><a href="/projects">Docs</a></li>
+    {
+      isIndex ? (
+        <li>
+          <span aria-current="page">{projectName}</span>
+        </li>
+      ) : (
+        <>
+          <li>
+            <a href={`/projects/${projectSlug}`}>{projectName}</a>
+          </li>
+          <li>
+            <span aria-current="page">{currentTitle}</span>
+          </li>
+        </>
+      )
+    }
+  </ol>
+</nav>

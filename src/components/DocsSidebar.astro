@@ -1,7 +1,7 @@
 ---
-import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import type { DocumentedProject } from "../lib/types";
+import { DOC_SECTIONS, docPath, getProjectDocs } from "../lib/docs";
 
 interface Props {
   project: DocumentedProject;
@@ -9,64 +9,30 @@ interface Props {
 }
 
 const { project, currentPath } = Astro.props;
+const docs = await getProjectDocs(project);
 
-const allDocs = await getCollection("docs", (entry) => {
-  return entry.data.project === project.slug;
-});
-
-const sorted = allDocs.sort((a, b) => a.data.order - b.data.order);
-
-const sections = [
-  { key: "overview" as const, label: "Overview" },
-  { key: "guides" as const, label: "Guides" },
-  { key: "resources" as const, label: "Resources" },
+const elsewhere = [
+  { label: "HexDocs", href: project.hexdocsUrl, icon: "lucide:book-open" },
+  { label: "GitHub", href: project.githubUrl, icon: "lucide:git-fork" },
+  { label: "Hex.pm", href: project.hexUrl, icon: "lucide:package" },
 ];
-
-function getDocPath(entry: (typeof allDocs)[number]): string {
-  // The glob loader generates ids like "ex_machina" for index.md
-  // and "ex_machina/getting-started" for other files
-  const slug = entry.id.replace(`${project.slug}/`, "").replace(project.slug, "");
-  if (!slug || slug === "index") {
-    return `/projects/${project.slug}`;
-  }
-  return `/projects/${project.slug}/${slug}`;
-}
 ---
 
-<aside class="w-64 shrink-0">
-  <nav class="sticky top-20 space-y-6">
-    <div>
-      <a
-        href={`/projects/${project.slug}`}
-        class="text-lg font-semibold text-slate-900 dark:text-white hover:text-purple-700 dark:hover:text-purple-400 transition-colors"
-      >
-        {project.name}
-      </a>
-    </div>
-
-    {sections.map((section) => {
-      const entries = sorted.filter((e) => e.data.section === section.key);
+<aside class="bc-sidebar" aria-label={`${project.name} documentation`}>
+  <a class="bc-sidebar__title" href={`/projects/${project.slug}`}>{project.slug}</a>
+  {
+    DOC_SECTIONS.map((section) => {
+      const entries = docs.filter((e) => e.data.section === section.key);
       if (entries.length === 0) return null;
       return (
         <div>
-          <h3 class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-            {section.label}
-          </h3>
-          <ul class="space-y-1">
+          <h2 class="bc-sidebar__label">{section.label}</h2>
+          <ul>
             {entries.map((entry) => {
-              const href = getDocPath(entry);
-              const isActive = currentPath === href;
+              const href = docPath(project, entry);
               return (
                 <li>
-                  <a
-                    href={href}
-                    class:list={[
-                      "block rounded-md px-3 py-1.5 text-sm transition-colors",
-                      isActive
-                        ? "bg-purple-50 dark:bg-purple-950/50 font-medium text-purple-700 dark:text-purple-400"
-                        : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white",
-                    ]}
-                  >
+                  <a class="bc-sidebar__link" href={href} aria-current={href === currentPath ? "page" : undefined}>
                     {entry.data.title}
                   </a>
                 </li>
@@ -75,41 +41,22 @@ function getDocPath(entry: (typeof allDocs)[number]): string {
           </ul>
         </div>
       );
-    })}
-
-    <hr class="border-slate-200 dark:border-slate-700" />
-
-    <div class="space-y-2">
-      <a
-        href={project.hexdocsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-purple-700 dark:hover:text-purple-400 transition-colors"
-      >
-        <Icon name="lucide:book-open" class="h-4 w-4" />
-        API Reference
-        <Icon name="lucide:external-link" class="h-3 w-3" />
-      </a>
-      <a
-        href={project.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-purple-700 dark:hover:text-purple-400 transition-colors"
-      >
-        <Icon name="simple-icons:github" class="h-4 w-4" />
-        GitHub
-        <Icon name="lucide:external-link" class="h-3 w-3" />
-      </a>
-      <a
-        href={project.hexUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-purple-700 dark:hover:text-purple-400 transition-colors"
-      >
-        <Icon name="simple-icons:elixir" class="h-4 w-4" />
-        Hex.pm
-        <Icon name="lucide:external-link" class="h-3 w-3" />
-      </a>
-    </div>
-  </nav>
+    })
+  }
+  <div>
+    <h2 class="bc-sidebar__label">Elsewhere</h2>
+    <ul>
+      {
+        elsewhere.map((link) => (
+          <li>
+            <a class="bc-sidebar__link" href={link.href}>
+              <Icon name={link.icon} class="bc-icon" aria-hidden="true" />
+              {link.label}
+              <Icon name="lucide:external-link" class="bc-icon" aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </aside>

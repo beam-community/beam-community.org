@@ -11,6 +11,18 @@ The official website for [BEAM Community](https://beam-community.org), a collect
 - [TypeScript](https://www.typescriptlang.org) - Type-safe JavaScript
 - [astro-icon](https://github.com/natemoo-re/astro-icon) - Inline SVG icons
 
+## Design system
+
+Styles come from the BEAM Community design system:
+
+- `src/styles/tokens.json` is the token export (colors for light and dark, type, spacing, radius, shadow).
+  Run `pnpm tokens` after changing it to regenerate `tokens.css` (CSS variables and `.type-*` classes)
+  and `theme.css` (the Tailwind `@theme` mapping, so utilities like `bg-canvas` resolve to tokens).
+- `src/styles/components.css` is the design system's component stylesheet (`bc-*` classes), copied verbatim.
+  Site-only additions go in `src/styles/site.css`.
+- Fonts (Bricolage Grotesque, Figtree, JetBrains Mono) are self-hosted from `public/fonts/`.
+- The theme switches on `data-theme` on `<html>`. Use Tailwind for layout; colors and type come from tokens.
+
 ## Development
 
 ```bash

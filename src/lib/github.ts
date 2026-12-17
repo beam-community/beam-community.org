@@ -1,5 +1,5 @@
 import type { Project, OrgStats } from "./types";
-import { FALLBACK_PROJECTS, FALLBACK_STATS } from "./constants";
+import { FALLBACK_PROJECTS, FALLBACK_STATS, PROJECT_HUES } from "./constants";
 
 const GITHUB_API = "https://api.github.com";
 const HEX_API = "https://hex.pm/api";
@@ -25,7 +25,13 @@ function githubHeaders(): Record<string, string> {
   return h;
 }
 
+/** Projects with their hue from PROJECT_HUES and their Hex.pm download counts. */
 export async function getProjects(): Promise<Project[]> {
+  const projects = await fetchProjects();
+  return withDownloads(projects.map((p) => ({ ...p, hue: PROJECT_HUES[p.name] ?? p.hue })));
+}
+
+async function fetchProjects(): Promise<Project[]> {
   try {
     const res = await fetch(
       `${GITHUB_API}/orgs/${ORG}/repos?per_page=100&sort=stars&direction=desc`,
@@ -62,21 +68,26 @@ export async function getProjects(): Promise<Project[]> {
   }
 }
 
-async function getTotalDownloads(projects: Project[]): Promise<number> {
-  try {
-    const results = await Promise.allSettled(
-      projects.map(async (p) => {
-        const pkgName = p.name.replace(/-/g, "_");
-        const res = await fetch(`${HEX_API}/packages/${pkgName}`);
-        if (!res.ok) return 0;
-        const data = await res.json();
-        return (data?.downloads?.all as number) ?? 0;
-      }),
-    );
-    return results.reduce((sum, r) => sum + (r.status === "fulfilled" ? r.value : 0), 0);
-  } catch {
-    return FALLBACK_STATS.totalDownloads;
-  }
+async function withDownloads(projects: Project[]): Promise<Project[]> {
+  const results = await Promise.allSettled(
+    projects.map(async (p) => {
+      const pkgName = p.name.replace(/-/g, "_");
+      const res = await fetch(`${HEX_API}/packages/${pkgName}`);
+      if (!res.ok) return undefined;
+      const data = await res.json();
+      return data?.downloads?.all as number | undefined;
+    }),
+  );
+  return projects.map((p, i) => {
+    const r = results[i];
+    return r.status === "fulfilled" && r.value !== undefined ? { ...p, downloads: r.value } : p;
+  });
+}
+
+function getTotalDownloads(projects: Project[]): number {
+  const known = projects.filter((p) => p.downloads !== undefined);
+  if (known.length === 0) return FALLBACK_STATS.totalDownloads;
+  return known.reduce((sum, p) => sum + (p.downloads ?? 0), 0);
 }
 
 export async function getOrgStats(
@@ -84,7 +95,7 @@ export async function getOrgStats(
 ): Promise<OrgStats> {
   const totalStars = projects.reduce((sum, p) => sum + p.stars, 0);
   const totalForks = projects.reduce((sum, p) => sum + p.forks, 0);
-  const totalDownloads = await getTotalDownloads(projects);
+  const totalDownloads = getTotalDownloads(projects);
 
   return {
     totalStars,

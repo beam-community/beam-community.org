@@ -1,0 +1,34 @@
+---
+import type { DocumentedProject } from "../lib/types";
+import { docPath, getProjectDocs } from "../lib/docs";
+
+interface Props {
+  project: DocumentedProject;
+  currentPath: string;
+}
+
+const { project, currentPath } = Astro.props;
+const ordered = await getProjectDocs(project);
+const currentIndex = ordered.findIndex((e) => docPath(project, e) === currentPath);
+const prev = currentIndex > 0 ? ordered[currentIndex - 1] : null;
+const next = currentIndex >= 0 && currentIndex < ordered.length - 1 ? ordered[currentIndex + 1] : null;
+---
+
+{
+  (prev || next) && (
+    <nav class="bc-pagenav mt-12" aria-label="Pages">
+      {prev && (
+        <a href={docPath(project, prev)} rel="prev">
+          <span class="bc-pagenav__label">Previous</span>
+          <span class="bc-pagenav__title">{prev.data.title}</span>
+        </a>
+      )}
+      {next && (
+        <a class="bc-pagenav__next" href={docPath(project, next)} rel="next">
+          <span class="bc-pagenav__label">Next</span>
+          <span class="bc-pagenav__title">{next.data.title}</span>
+        </a>
+      )}
+    </nav>
+  )
+}

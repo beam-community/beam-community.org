@@ -1,0 +1,13 @@
+---
+// Wrapper for rendered Markdown. The lead paragraph and inline code classes are added by
+// src/markdown/rehype-prose.mjs; code fences are wrapped as CodeBlocks by the Shiki config.
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<article class:list={["bc-prose", className]}>
+  <slot />
+</article>

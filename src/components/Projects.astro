@@ -1,0 +1,47 @@
+---
+import { Icon } from "astro-icon/components";
+import SectionHeading from "./SectionHeading.astro";
+import ProjectCard from "./ProjectCard.astro";
+import Callout from "./Callout.astro";
+import type { Project } from "../lib/types";
+import { GITHUB_REPOS_URL } from "../lib/constants";
+
+interface Props {
+  projects: Project[];
+  projectCount: number;
+}
+
+const { projects, projectCount } = Astro.props;
+const featured = projects.filter((p) => p.isFeatured);
+---
+
+<section id="projects" class="bg-surface-sunk px-4 py-16 sm:px-6 md:py-24">
+  <div class="mx-auto max-w-[1120px]">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading
+        eyebrow="Projects"
+        title="Packages in our care"
+        lead={`${projectCount} projects and counting. Here are the ones you have probably already installed.`}
+      />
+      <a class="bc-btn" href={GITHUB_REPOS_URL}>
+        See all projects
+        <Icon name="lucide:arrow-right" class="bc-icon" aria-hidden="true" />
+      </a>
+    </div>
+    <div class="mt-12 grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+    <div class="mt-12">
+      <Callout
+        variant="sun"
+        title="Joining soon: Ueberauth and Slime"
+        text="Authentication for Plug-based web applications and the Slime template language are on their way into the community."
+      >
+        <a class="bc-btn" href="https://github.com/ueberauth/ueberauth">
+          Meet Ueberauth
+          <Icon name="lucide:arrow-right" class="bc-icon" aria-hidden="true" />
+        </a>
+      </Callout>
+    </div>
+  </div>
+</section>

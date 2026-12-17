@@ -9,13 +9,8 @@ interface Props {
 const { url, name } = Astro.props;
 ---
 
-<a
-  href={url}
-  target="_blank"
-  rel="noopener noreferrer"
-  class="inline-flex items-center gap-2 rounded-lg border border-purple-200 dark:border-purple-800 bg-purple-50 dark:bg-purple-950/50 px-4 py-3 text-sm font-medium text-purple-700 dark:text-purple-400 transition-colors hover:bg-purple-100 dark:hover:bg-purple-950"
->
-  <Icon name="lucide:book-open" class="h-4 w-4" />
-  {name} API Reference on HexDocs
-  <Icon name="lucide:external-link" class="h-3.5 w-3.5" />
+<a class="bc-btn bc-btn--sm" href={url} target="_blank" rel="noopener noreferrer">
+  <Icon name="lucide:book-open" class="bc-icon" aria-hidden="true" />
+  {name} API reference on HexDocs
+  <Icon name="lucide:external-link" class="bc-icon" aria-hidden="true" />
 </a>

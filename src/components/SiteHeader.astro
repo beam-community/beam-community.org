@@ -1,0 +1,100 @@
+---
+import { Icon } from "astro-icon/components";
+import Lockup from "./Lockup.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { NAV_LINKS, GITHUB_ORG_URL, GITHUB_SPONSORS_URL } from "../lib/constants";
+
+interface Props {
+  /** href of the NAV_LINKS entry for the current page, drawn with the sun underline. */
+  current?: string;
+}
+
+const { current } = Astro.props;
+---
+
+<div class="site-header">
+  <header class="bc-header">
+    <Lockup />
+    <nav class="bc-header__nav" aria-label="Main">
+      {
+        NAV_LINKS.map((link) => (
+          <a class="bc-header__link" href={link.href} aria-current={link.href === current ? "page" : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="bc-header__actions">
+      <a class="bc-btn bc-btn--sm bc-btn--ghost" href={GITHUB_ORG_URL} aria-label="BEAM Community on GitHub">
+        <Icon name="lucide:star" class="bc-icon" aria-hidden="true" />
+        GitHub
+      </a>
+      <button
+        type="button"
+        class="site-menu-btn bc-btn bc-btn--ghost bc-btn--icon"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <Icon name="lucide:menu" class="bc-icon site-menu-open" aria-hidden="true" />
+        <Icon name="lucide:x" class="bc-icon site-menu-close" aria-hidden="true" style="display:none" />
+      </button>
+      <ThemeToggle />
+      <a class="bc-btn bc-btn--sm bc-btn--sponsor" href={GITHUB_SPONSORS_URL}>
+        <Icon name="lucide:heart" class="bc-icon" aria-hidden="true" />
+        <span class="site-sponsor-label">Sponsor</span>
+      </a>
+    </div>
+  </header>
+  <nav id="site-menu" class="site-menu" aria-label="Main">
+    {
+      NAV_LINKS.map((link) => (
+        <a href={link.href} aria-current={link.href === current ? "page" : undefined}>
+          {link.label}
+        </a>
+      ))
+    }
+    <a href={GITHUB_ORG_URL}>
+      <Icon name="lucide:star" class="bc-icon" aria-hidden="true" />
+      GitHub
+    </a>
+  </nav>
+</div>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".site-menu-btn");
+  const menu = document.getElementById("site-menu");
+  const iconOpen = btn?.querySelector<SVGElement>(".site-menu-open");
+  const iconClose = btn?.querySelector<SVGElement>(".site-menu-close");
+
+  function setOpen(open: boolean, returnFocus = false) {
+    if (!btn || !menu || !iconOpen || !iconClose) return;
+    menu.toggleAttribute("data-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    iconOpen.style.display = open ? "none" : "";
+    iconClose.style.display = open ? "" : "none";
+    if (open) menu.querySelector("a")?.focus();
+    else if (returnFocus) btn.focus();
+  }
+
+  btn?.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && btn?.getAttribute("aria-expanded") === "true") setOpen(false, true);
+  });
+
+  document.addEventListener("click", (e) => {
+    const target = e.target as Node;
+    if (btn?.getAttribute("aria-expanded") === "true" && !menu?.contains(target) && !btn.contains(target)) {
+      setOpen(false);
+    }
+  });
+
+  // Close the panel if the window grows past the breakpoint while it is open.
+  window.matchMedia("(min-width: 761px)").addEventListener("change", (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>
