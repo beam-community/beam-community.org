@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/beam-community/beam-community.org/compare/v1.2.0...v1.3.0) (2026-12-17)
+
+
+### Features
+
+* implement the BEAM Community design system ([#60](https://github.com/beam-community/beam-community.org/issues/60)) ([cc1887f](https://github.com/beam-community/beam-community.org/commit/cc1887f322b6d0b84b28aa063ae5e20e97c467b0))
+
 ## [1.2.0](https://github.com/beam-community/beam-community.org/compare/v1.1.0...v1.2.0) (2026-03-16)
 
 
