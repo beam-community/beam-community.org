@@ -9,19 +9,17 @@
 		"preview": "astro preview",
 		"lint": "eslint .",
 		"lint:fix": "eslint --fix .",
-		"lint:strict": "eslint --max-warnings=0 ."
+		"lint:strict": "eslint --max-warnings=0 .",
+		"tokens": "node scripts/build-tokens.mjs"
 	},
 	"dependencies": {
 		"@astrojs/mdx": "^5.0.4",
-		"@fontsource/inter": "^5.1.1",
 		"astro": "^6.1.9",
 		"astro-icon": "^1.1.5"
 	},
 	"devDependencies": {
 		"@eslint/js": "^9.22.0",
 		"@iconify-json/lucide": "^1.2.34",
-		"@iconify-json/simple-icons": "^1.2.30",
-		"@tailwindcss/typography": "^0.5.19",
 		"@tailwindcss/vite": "^4.0.0",
 		"eslint": "^9.22.0",
 		"eslint-plugin-astro": "^1.3.1",
