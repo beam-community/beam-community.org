@@ -1,84 +1,66 @@
 ---
-import Layout from "../../layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
-import { DOCUMENTED_PROJECTS, NAV_LINKS, GITHUB_ORG_URL } from "../../lib/constants";
-import ThemeToggle from "../../components/ThemeToggle.astro";
+import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import Footer from "../../components/Footer.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import Callout from "../../components/Callout.astro";
+import { DOCUMENTED_PROJECTS, SITE_REPO_URL } from "../../lib/constants";
+
+function withPeriod(s: string): string {
+  return /[.!?]$/.test(s) ? s : `${s}.`;
+}
 ---
 
 <Layout
-  title="Documentation - BEAM Community"
+  title="Documentation: BEAM Community"
   description="Guides and documentation for BEAM Community open source libraries."
 >
-  <nav class="sticky top-0 z-50 border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="flex h-16 items-center justify-between">
-        <a href="/" class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white">
-          <Icon name="lucide:hexagon" class="h-6 w-6" />
-          BEAM Community
-        </a>
-
-        <div class="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => {
-            const isActive = link.href === "/projects";
-            return (
-              <a
-                href={link.href}
-                class:list={[
-                  "text-sm font-medium transition-colors",
-                  isActive
-                    ? "text-purple-700 dark:text-purple-400"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white",
-                ]}
-              >
-                {link.label}
+  <SiteHeader current="/projects" />
+  <main id="main" class="mx-auto max-w-[1120px] px-4 pt-16 pb-16 sm:px-6 md:pb-24">
+    <SectionHeading
+      eyebrow="Docs"
+      title="Documentation"
+      level={1}
+      lead="Guides and documentation for BEAM Community libraries."
+    />
+    <div class="mt-12 grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
+      {
+        DOCUMENTED_PROJECTS.map((project) => (
+          <div class="bc-card">
+            <div class="bc-card__head">
+              <span class:list={["bc-card__hex bc-hex", project.hue && `bc-card__hex--${project.hue}`]} aria-hidden="true">
+                {project.slug.slice(0, 2)}
+              </span>
+              <div>
+                <h2 class="type-heading-3 site-docs-card__title">{project.name}</h2>
+                <span class="bc-card__name site-docs-card__package">{project.slug}</span>
+              </div>
+            </div>
+            <p class="bc-card__desc site-docs-card__desc">{withPeriod(project.description)}</p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a class="bc-btn bc-btn--sm bc-btn--primary" href={`/projects/${project.slug}`}>
+                Read the guides<span class="sr-only"> for {project.name}</span>
+                <Icon name="lucide:arrow-right" class="bc-icon" aria-hidden="true" />
               </a>
-            );
-          })}
-          <a
-            href={GITHUB_ORG_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-slate-600 dark:text-slate-400 transition-colors hover:text-slate-900 dark:hover:text-white"
-            aria-label="BEAM Community on GitHub"
-          >
-            <Icon name="simple-icons:github" class="h-5 w-5" />
-          </a>
-          <ThemeToggle />
-        </div>
-
-        <div class="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
-        </div>
-      </div>
+              <a class="bc-btn bc-btn--sm bc-btn--ghost" href={project.hexdocsUrl}>
+                API reference<span class="sr-only"> for {project.name}</span>
+                <Icon name="lucide:external-link" class="bc-icon" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        ))
+      }
     </div>
-  </nav>
-
-  <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="mb-8">
-      <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Documentation</h1>
-      <p class="mt-2 text-lg text-slate-600 dark:text-slate-400">
-        Guides and documentation for BEAM Community libraries.
-      </p>
-    </div>
-
-    <div class="grid gap-6 sm:grid-cols-2">
-      {DOCUMENTED_PROJECTS.map((project) => (
-        <a
-          href={`/projects/${project.slug}`}
-          class="group block rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-6 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:border-purple-200 dark:hover:border-purple-700"
-        >
-          <h2 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-400 transition-colors">
-            {project.name}
-          </h2>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            {project.description}
-          </p>
-          <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-purple-700 dark:text-purple-400">
-            View docs
-            <Icon name="lucide:arrow-right" class="h-4 w-4" />
-          </span>
-        </a>
-      ))}
+    <div class="mt-16">
+      <Callout
+        level={2}
+        title="Maintain one of our packages?"
+        text="Guides live in the site repository as Markdown. Add a folder for your package and open a pull request."
+      >
+        <a class="bc-btn bc-btn--primary" href={SITE_REPO_URL}>Add your guides</a>
+      </Callout>
     </div>
   </main>
+  <Footer />
 </Layout>
