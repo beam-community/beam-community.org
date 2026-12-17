@@ -7,13 +7,13 @@ interface Props {
 }
 
 const {
-  title = "BEAM Community - Open Source Elixir & Erlang Packages",
+  title = "BEAM Community: open source Elixir and Erlang packages",
   description = "The home for community-driven Elixir and Erlang packages. We maintain, support, and grow the open source libraries the BEAM ecosystem depends on.",
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,16 +33,24 @@ const {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Inline dark mode detection to prevent FOUC -->
+    <!-- Set the theme before first paint: the stored choice, else the system setting. -->
     <script is:inline>
-      document.documentElement.classList.toggle(
-        "dark",
-        localStorage.theme === "dark" ||
-          (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches),
-      );
+      (function () {
+        let stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch {
+          stored = null;
+        }
+        const dark =
+          stored === "dark" ||
+          (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      })();
     </script>
   </head>
-  <body class="bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300">
+  <body class="bc-root">
+    <a class="site-skip bc-btn bc-btn--sm" href="#main">Skip to content</a>
     <slot />
   </body>
 </html>

@@ -1,0 +1,351 @@
+/* Site-only styles that the design system bundle does not cover. Every value is a token.
+   Prefix: site- for new pieces; bc- selectors here only extend bundle components. */
+
+html {
+  background: var(--canvas);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+/* Keep in-page anchors clear of the header rule when jumping to a section. */
+[id] {
+  scroll-margin-top: var(--space-6);
+}
+
+.site-skip {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 60;
+}
+
+.site-skip:focus-visible {
+  top: var(--space-3);
+}
+
+/* SiteHeader: mobile menu. The bundle hides .bc-header__nav below 760px; this adds the
+   button that reveals it as a panel under the bar. */
+.site-header {
+  position: relative;
+  z-index: 50;
+}
+
+.site-header .bc-header {
+  max-width: none;
+}
+
+.site-menu-btn {
+  display: none;
+}
+
+.site-menu {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .site-menu-btn {
+    display: inline-flex;
+  }
+
+  .site-menu[data-open] {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    left: var(--space-4);
+    right: var(--space-4);
+    top: calc(100% + var(--space-2));
+    padding: var(--space-2);
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-menu);
+  }
+
+  .site-menu a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-md);
+    font: 600 15px/20px var(--font-sans);
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+
+  .site-menu a:hover {
+    background: var(--surface-sunk);
+    color: var(--ink);
+  }
+
+  .site-menu a[aria-current="page"] {
+    background: var(--brand-wash);
+    color: var(--brand-ink);
+  }
+
+  .site-menu a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Theme switch: both icons are rendered; the theme decides which one shows, so there is no
+   flash before the script runs. */
+.site-theme-toggle .site-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .site-theme-toggle .site-icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .site-theme-toggle .site-icon-moon {
+  display: none;
+}
+
+/* Hexagon icon chip used for About features and donation steps. */
+.site-hex-chip {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 54px;
+  color: var(--on-spectrum);
+  font-size: 18px;
+}
+
+.site-hex-chip--sm {
+  width: 40px;
+  height: 44px;
+  font: 700 16px/1 var(--font-mono);
+}
+
+.site-hex-chip--ember { background: var(--ember); }
+.site-hex-chip--sun { background: var(--sun); }
+.site-hex-chip--mint { background: var(--mint); }
+.site-hex-chip--sky { background: var(--sky); }
+.site-hex-chip--pink { background: var(--pink); }
+
+/* Bordered panel: donation steps and Get involved cards. Not a link, so no hover lift. */
+.site-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+}
+
+.site-panel__title {
+  margin: 0;
+}
+
+.site-panel__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-muted);
+}
+
+/* Footer on night. */
+.site-footer__tagline {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--on-night-muted);
+}
+
+.site-footer__link {
+  padding: 12px 0;
+  font: 600 15px/20px var(--font-sans);
+  color: var(--on-night-muted);
+  text-decoration: none;
+}
+
+.site-footer__link:hover {
+  color: var(--on-night);
+  text-decoration: underline;
+}
+
+.site-footer__link:focus-visible,
+.bc-night .bc-lockup:focus-visible {
+  outline: 3px solid var(--focus-night);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.bc-lockup:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.site-muted-link {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.site-muted-link:hover {
+  color: var(--ink);
+}
+
+.site-muted-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Prose: elements the docs use that the bundle's Prose does not style. Tailwind's preflight
+   removes list markers, so they are restored here. */
+.bc-prose ul {
+  list-style: disc;
+}
+
+.bc-prose ol {
+  list-style: decimal;
+  padding-left: var(--space-6);
+}
+
+.bc-prose ol li + li {
+  margin-top: var(--space-2);
+}
+
+.bc-prose ol li::marker {
+  color: var(--brand-ink);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.bc-prose h4 {
+  margin-top: var(--space-6);
+  font: 700 17px/1.3 var(--font-display);
+}
+
+.bc-prose strong {
+  font-weight: 700;
+}
+
+.bc-prose blockquote {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--brand);
+  background: var(--surface-sunk);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--ink-muted);
+}
+
+.bc-prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Tables scroll inside themselves so the page never does. */
+.bc-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.bc-prose th,
+.bc-prose td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.bc-prose th {
+  background: var(--surface-sunk);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Code fences rendered by Shiki inside the CodeBlock wrapper (see astro.config.mjs). */
+.bc-code pre.astro-code {
+  background: transparent !important;
+}
+
+.bc-code pre code {
+  font: inherit;
+}
+
+.bc-inline-code {
+  overflow-wrap: anywhere;
+}
+
+/* Closing callout on a page: heading-1 size for the title. */
+.site-callout__title--lg {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+@media (max-width: 520px) {
+  .site-callout__title--lg {
+    font-size: 32px;
+  }
+}
+
+/* Docs index cards: project name as the title, the package below it. */
+.site-docs-card__title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.site-docs-card__package {
+  display: block;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-subtle);
+}
+
+.site-docs-card__desc {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+/* Smallest phones: Sponsor keeps its place as a heart-only pill; the word stays for screen readers. */
+@media (max-width: 420px) {
+  .site-sponsor-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bc-header .bc-btn--sponsor {
+    min-width: 44px;
+  }
+}
+
+/* Show code exactly as typed: no ligatures (JetBrains Mono would draw ~> as an arrow). */
+.bc-code pre,
+.bc-inline-code {
+  font-variant-ligatures: none;
+}
+
+/* In tables, keep names whole; the table scrolls instead. */
+.bc-prose td .bc-inline-code,
+.bc-prose th .bc-inline-code {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
